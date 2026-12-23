@@ -1,0 +1,128 @@
+remaining===
+Remaining Notes
+Email delivery: emailService.js logs OTPs and password-reset links to the server console (and returns devOtp / devResetToken in non-production). Connect an SMTP/Nodemailer transport before deploying to production.
+Backend process: Remember to restart the running backend process if you haven't restarted it since app.set("trust proxy", 1) was added.
+
+
+last   
+5Updated the /login page UI with Framer Motion animations, ambient depth, role highlight cards, and a password visibility toggle. Running npm run lint and npm run build to verify.
+
+Upgraded the login/page.tsx UI with smoother animations and interactive polish:
+
+Framer Motion Entrance & Ambient Motion: Added a smooth card entrance, subtle Ken Burns zoom on the left Coorg farmstay backdrop, staggered role highlight cards (Tourists, Farmers, Providers), and AnimatePresence transitions for error alerts.
+Form Polish: Added a password show/hide toggle (Eye / EyeOff), elevated rounded-2xl inputs with focus transitions, and interactive hover/tap spring on the Sign In button.
+Preserved all backend authentication logic (authApi.login, role-based dashboard redirect, and loading="eager" on the LCP image).
+Verification
+npm run lint: Passed with 0 errors and 0 warnings.
+npm run build: Compiled and generated all 36 routes cleanly.
+Act as a senior QA engineer and backend developer.
+
+Analyze the Authentication and Role Management module implemented in my RuralRoots Agri-Tourism project.
+
+Your task is to thoroughly test and validate the complete authentication workflow.
+
+### 1. Registration Testing
+- Register a new tourist.
+- Register a new farmer.
+- Register a new service provider.
+- Test duplicate email registration.
+- Test invalid email and password.
+- Verify that users cannot register as admin.
+
+### 2. Login Testing
+- Test valid credentials.
+- Test incorrect passwords.
+- Test unregistered email addresses.
+- Test suspended and inactive accounts.
+
+### 3. JWT Testing
+- Verify valid JWT authentication.
+- Test expired tokens.
+- Test missing tokens.
+- Test invalid tokens.
+- Verify secure cookie handling.
+
+### 4. Role Authorization Testing
+Verify that:
+- Admin can access admin APIs.
+- Tourist cannot access farmer APIs.
+- Farmer cannot access admin APIs.
+- Service provider cannot access tourist-specific protected APIs.
+
+### 5. Security Testing
+- Verify password hashing.
+- Check for unauthorized access.
+- Validate API inputs.
+- Check sensitive information exposure.
+- Verify authentication cookie security.
+
+### 6. Bug Fixing
+- Identify all authentication-related bugs.
+- Fix errors without breaking existing functionality.
+- Verify frontend and backend integration.
+- Ensure MongoDB operations work correctly.
+
+### 7. Final Report
+Provide:
+- List of tested APIs.
+- Passed test cases.
+- Failed test cases.
+- Bugs identified and fixed.
+- Remaining issues.
+
+Do not modify unrelated project modules.
+
+Ensure the authentication system works correctly before considering this module complete.
+
+Running the expanded 21-case QA integration suite (backend/src/tests/auth.test.js), ESLint, and Next.js production build.
+
+QA & Verification Report — RuralRoots Authentication & Role Management
+1. Tested APIs
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/logout
+GET /api/auth/me
+PUT /api/users/profile
+GET /api/users/dashboard/tourist
+GET /api/users/dashboard/farmer
+GET /api/users/dashboard/service-provider
+GET /api/admin/users
+PUT /api/admin/users/:id/status
+2. Passed Test Cases (22 / 22 passed in auth.test.js)
+Registration Testing (6/6 passed)
+Registers a new tourist and defaults to tourist when role is omitted (201).
+Registers a new farmer (201).
+Registers a new service_provider (201).
+Rejects duplicate email registration (400).
+Rejects invalid email format, weak password (< 8 chars), and mismatched confirmPassword (400).
+Blocks public registration with admin role (403).
+Login Testing (4/4 passed)
+Logs in with valid credentials (200) and sets HttpOnly, SameSite=Lax cookie (ruralroots_token).
+Rejects incorrect password (401).
+Rejects unregistered email address (401).
+Blocks both suspended and inactive accounts on login (403).
+JWT & Cookie Session Testing (5/5 passed)
+Authenticates valid JWT cookie via GET /api/auth/me (200).
+Rejects missing JWT token (401).
+Rejects invalid/tampered JWT token (401).
+Rejects expired JWT token (401).
+Clears HTTP-only cookie on POST /api/auth/logout (200) and invalidates subsequent /api/auth/me calls (401).
+Role Authorization (RBAC) Testing (4/4 passed)
+Admin can access GET /api/admin/users (200).
+Tourist can access /api/users/dashboard/tourist (200) and is blocked from /api/users/dashboard/farmer and /api/admin/users (403).
+Farmer can access /api/users/dashboard/farmer (200) and is blocked from /api/admin/users and /api/users/dashboard/service-provider (403).
+Service Provider can access /api/users/dashboard/service-provider (200) and is blocked from /api/users/dashboard/tourist and /api/admin/users (403).
+Security & Input Validation Testing (3/3 passed)
+Verifies bcryptjs password hashing ($2...) in MongoDB and confirms password, emailOtpHash, and resetPasswordTokenHash are never exposed in API responses.
+Prevents mass-assignment of role, isVerified, or accountStatus via PUT /api/users/profile.
+Returns 400 Bad Request on invalid MongoDB ObjectId or invalid accountStatus in PUT /api/admin/users/:id/status.
+3. Failed Test Cases
+0 failed test cases (22/22 passed, 0 skipped).
+Frontend verification: npm run lint passed (0 errors/warnings) and npm run build compiled all 36 routes cleanly.
+4. Bugs Identified & Fixed (During Implementation & QA)
+Express trust proxy with Next.js /api/* proxy (app.js): Added app.set("trust proxy", 1) so express-rate-limit handles proxied X-Forwarded-For headers cleanly.
+Non-JSON error handling in frontend API client (authApi.ts): Replaced generic "Unexpected response from server." fallback with safe text-to-JSON parsing and clear HTTP 5xx connectivity messages.
+ESLint & Turbopack workspace isolation (eslint.config.mjs): Ignored backend/** in Next.js ESLint config and removed the stray backend/node_modules/rural-roots symlink.
+5. Remaining Notes
+Email delivery: emailService.js logs OTPs and password-reset links to the server console (and returns devOtp / devResetToken in non-production). Connect an SMTP/Nodemailer transport before deploying to production.
+Backend process: Remember to restart the running backend process if you haven't restarted it since app.set("trust proxy", 1) was added.

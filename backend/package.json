@@ -1,0 +1,33 @@
+{
+  "name": "ruralroots-backend",
+  "version": "1.0.0",
+  "description": "Authentication and Role Management REST API for RuralRoots Agri-Tourism",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed:admin": "node src/seed/seedAdmin.js",
+    "seed:farms": "node src/seed/seedSampleFarms.js",
+    "test": "node --test src/tests/auth.test.js src/tests/farmerProfile.test.js src/tests/farmerWorkflow.test.js src/tests/farmExplore.test.js src/tests/farmProfileDetails.test.js src/tests/product.test.js src/tests/buyer.test.js src/tests/order.test.js src/tests/booking.test.js src/tests/dashboard.test.js src/tests/admin.test.js src/tests/reviewsNotifications.test.js src/tests/aiPlanner.test.js src/tests/aiChatContext.test.js src/tests/aiLocation.test.js src/tests/aiBudget.test.js src/tests/aiConversationalBooking.test.js src/tests/aiMultilingual.test.js src/tests/payment.test.js src/tests/bookingLifecycle.test.js src/tests/adminAnalytics.test.js src/tests/stay.test.js src/tests/artisanBusiness.test.js src/tests/unifiedPlatform.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.1.0",
+    "socket.io": "^4.8.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0"
+  }
+}
