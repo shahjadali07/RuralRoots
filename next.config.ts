@@ -1,12 +1,23 @@
 import type { NextConfig } from "next";
 
+const backendUrl =
+  process.env.BACKEND_URL ||
+  (process.env.NODE_ENV === "development"
+    ? "http://127.0.0.1:5000"
+    : "");
+
+if (!backendUrl) {
+  throw new Error("BACKEND_URL is required in production");
+}
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
   experimental: {
     proxyClientMaxBodySize: "50mb",
   },
+
   turbopack: {
     rules: {
       "*.css": {
@@ -15,9 +26,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
   async rewrites() {
-    const backendUrl =
-      process.env.BACKEND_URL || "http://127.0.0.1:5000";
     return [
       {
         source: "/api/:path*",
